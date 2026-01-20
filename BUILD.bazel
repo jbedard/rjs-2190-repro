@@ -1,0 +1,12 @@
+load(":gensh_rule.bzl", "gensh_rule", "local_sh_test")
+
+gensh_rule(
+    name = "output",
+    # outs = ["output.sh"], # this fixes it
+)
+
+local_sh_test(
+    name = "test_entry",
+    src = "output.sh",      # Reference the generated script
+    data = [":output"],     # Include the generated files as data
+)
